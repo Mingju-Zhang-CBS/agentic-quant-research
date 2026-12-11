@@ -1,16 +1,12 @@
-![Agentic Quant Research](assets/header.svg)
-
-[![Tests and offline demo](https://github.com/Mingju-Zhang-CBS/agentic-quant-research/actions/workflows/checks.yml/badge.svg)](https://github.com/Mingju-Zhang-CBS/agentic-quant-research/actions/workflows/checks.yml)
-
-[Research Studio](https://github.com/Mingju-Zhang-CBS) · [Research map](https://github.com/Mingju-Zhang-CBS/Quant)
-
 # Agentic Quant Research
 
-**Question:** Can a research workflow preserve the distinction between a valid idea, a development winner and an unsuccessful confirmation result?
+**Can a research workflow make admission, selection and a failed confirmation independently inspectable?**
 
-The study implements a small offline controller connecting candidate specifications, safe expression evaluation, date-aware research, frozen selection, evidence and sealed-stage recovery. It is inspired by the public research-automation problem addressed by [Microsoft RD-Agent](https://github.com/microsoft/RD-Agent), with an independently written implementation and synthetic inputs.
+An offline controller validates factor proposals, compares development candidates, freezes the selected candidate and resumes from a sealed stage. The synthetic example retains the candidate whose confirmation failed.
 
-The word *agentic* describes the workflow boundary being studied. The default proposer is a six-item JSON fixture: no language model is called. Human-authored or externally generated proposals enter through the same validator. Full Qlib integration and live model generation are future extensions, not claims about this demo.
+**Evidence.** The default run uses six fixed JSON proposals and synthetic OHLCV. Externally generated proposals can use the same validator. The example exercises the research controller with a fixed proposer.
+
+[Recorded run](reports/demo/REPORT.md) · [Methods](docs/METHODS.md) · [Reproduce](#reproduce-the-study) · [Checkpoint recovery](#demonstrate-checkpoint-recovery) · [Research directory](https://github.com/Mingju-Zhang-CBS/Quant)
 
 ## Read the recorded result first
 
@@ -19,20 +15,9 @@ The word *agentic* describes the workflow boundary being studied. The default pr
 - Retained partition dates: **433 training / 141 validation / 147 confirmation**, after five-session label-end purging.
 - Development selects **momentum20**. Its confirmation mean RankIC is **-0.0707**, with a moving-block date-bootstrap interval **[-0.1219, -0.0304]**.
 
-**Research judgment:** the selected hypothesis fails in confirmation in this synthetic run. I retain the result and the frozen sign/selection. The demonstrated contribution is an inspectable process that can reject a hypothesis, not discovered market alpha. A small positive validation statistic did not justify a success claim.
+**Research judgment.** Technical admission validates an input contract. The comparison that follows can reject a technically admissible candidate. That is what happened to the frozen winner in the synthetic confirmation.
 
 ![Development and confirmation](reports/demo/validation.png)
-
-## Skills demonstrated
-
-| Capability | Inspectable evidence |
-| --- | --- |
-| Research engineering | Distinct technical admission, development, freeze and confirmation stages. |
-| Financial data contracts | Balanced keyed OHLCV panel, finite values, OHLC bounds and no hidden fill. |
-| Validation design | Whole-date partitions, five-session target-end purging and training-only fitted moments. |
-| Safe proposal handling | JSON operator whitelist, bounded windows, explicit failure reasons and canonical duplicates. |
-| Statistical judgment | Per-date RankIC, training-only sign choice, validation selection and block-bootstrap uncertainty. |
-| Reproducibility | Input/source fingerprints, immutable artifacts, sequenced lineage and sealed-stage resumes. |
 
 ## Complete workflow
 
@@ -84,6 +69,17 @@ python -m agentic_quant_research --market-csv private-data/market.csv --proposal
 
 The CSV requires exactly `date,asset,open,high,low,close,volume`; the JSON format is demonstrated in the supplied fixture. Use your own lawful input and keep user-data outputs outside the public release. Calendar order must be meaningful: an anonymous group ID is not an exchange date.
 
+## Skills demonstrated
+
+| Capability | Inspectable evidence |
+| --- | --- |
+| Research engineering | Distinct technical admission, development, freeze and confirmation stages. |
+| Financial data contracts | Balanced keyed OHLCV panel, finite values, OHLC bounds and no hidden fill. |
+| Validation design | Whole-date partitions, five-session target-end purging and training-only fitted moments. |
+| Safe proposal handling | JSON operator whitelist, bounded windows, explicit failure reasons and canonical duplicates. |
+| Statistical judgment | Per-date RankIC, training-only sign choice, validation selection and block-bootstrap uncertainty. |
+| Reproducibility | Input/source fingerprints, immutable artifacts, sequenced lineage and sealed-stage resumes. |
+
 ## Engineering map and checks
 
 [`core.py`](agentic_quant_research/core.py) contains validation, expression evaluation, split construction, IC statistics, frozen selection and the artifact lifecycle. [`__main__.py`](agentic_quant_research/__main__.py) handles CLI modes. [`test_workflow.py`](tests/test_workflow.py) checks contracts, future perturbations, label-end dates, training moments, confirmation isolation, resumes and accidental tampering.
@@ -103,3 +99,5 @@ Synthetic dynamics, one seed and a three-factor search do not establish a financ
 - [Provenance](docs/PROVENANCE.md): authorship boundaries, public references and data rights.
 
 Research direction was selected by Mingju Zhang. Implementation, experiments, tests and documentation were AI-assisted; [provenance](docs/PROVENANCE.md) distinguishes established methods and original source work. The [MIT license](LICENSE) applies to new code; dependency and data rights remain separate.
+
+The workflow question was inspired by [Microsoft RD-Agent](https://github.com/microsoft/RD-Agent). [Governed Alpha Factory](https://github.com/Mingju-Zhang-CBS/governed-alpha-factory) applies related trial-logging and freeze practices in a separate equity study. [Tests and demo runs](https://github.com/Mingju-Zhang-CBS/agentic-quant-research/actions/workflows/checks.yml)
